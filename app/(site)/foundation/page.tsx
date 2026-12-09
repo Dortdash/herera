@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { donationDisplay } from '@/lib/site';
+import { getContent, donationDisplay } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: "The Her Era Foundation",
@@ -9,8 +9,9 @@ export const metadata: Metadata = {
   openGraph: { url: "/foundation", title: "The Her Era Foundation", description: "The Her Era Foundation empowers young girls and women with mentorship, skills and access to opportunity. Donate, volunteer or partner with us." },
 };
 
-export default function FoundationPage() {
-  const donation = donationDisplay();
+export default async function FoundationPage() {
+  const c = await getContent();
+  const donation = donationDisplay(c.foundation);
   return (
     <>
 
@@ -23,7 +24,7 @@ export default function FoundationPage() {
 <h1 className="up d1" style={{ margin: "0", fontFamily: "var(--font-oswald), sans-serif", fontWeight: "700", fontSize: "clamp(42px, 9vw, 124px)", lineHeight: "0.92", textTransform: "uppercase", maxWidth: "780px" }}>Empowering girls <span style={{ color: "#F5D6CC" }}>and women.</span></h1>
 <p className="up d2" style={{ margin: "0", fontSize: "21px", lineHeight: "1.6", color: "#F5D6CC", maxWidth: "580px" }}>The Her Era Foundation gives young girls and women the mentorship, skills and opportunities to step fully into their era.</p>
 <div className="up d3" style={{ display: "flex", flexWrap: "wrap", gap: "14px", marginTop: "6px" }}>
-<a className="btn-light" href="[donation link]" style={{ background: "#FFFFFF", color: "#991B1B", fontSize: "14px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase", textDecoration: "none", padding: "20px 30px", borderRadius: "999px" }}>Donate</a>
+<a className="btn-light" href={c.general.donationLink} style={{ background: "#FFFFFF", color: "#991B1B", fontSize: "14px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase", textDecoration: "none", padding: "20px 30px", borderRadius: "999px" }}>Donate</a>
 <a className="btn-line" href="#involved" style={{ background: "transparent", color: "#FFFFFF", border: "2px solid #FFFFFF", fontSize: "14px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase", textDecoration: "none", padding: "18px 28px", borderRadius: "999px" }}>Get involved</a>
 </div>
 </div>
@@ -42,9 +43,9 @@ export default function FoundationPage() {
 
 <section style={{ maxWidth: "1320px", margin: "0 auto", padding: "0 32px 136px" }}>
 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "16px" }}>
-<div className="rv" style={{ background: "#991B1B", color: "#FFFFFF", borderRadius: "20px", padding: "32px" }}><div style={{ fontFamily: "var(--font-outfit), sans-serif", fontWeight: "900", fontSize: "60px", lineHeight: "1", letterSpacing: "-0.03em", color: "#FFFFFF" }}>0</div><div style={{ marginTop: "12px", fontSize: "13px", fontWeight: "700", letterSpacing: "0.2em", textTransform: "uppercase", color: "#F5D6CC" }}>Girls and young women reached</div></div>
-<div className="rv" style={{ background: "#0A0F0A", color: "#FFFFFF", borderRadius: "20px", padding: "32px" }}><div style={{ fontFamily: "var(--font-outfit), sans-serif", fontWeight: "900", fontSize: "60px", lineHeight: "1", letterSpacing: "-0.03em", color: "#FFFFFF" }}>0</div><div style={{ marginTop: "12px", fontSize: "13px", fontWeight: "700", letterSpacing: "0.2em", textTransform: "uppercase", color: "#F5D6CC" }}>Mentors in our network</div></div>
-<div className="rv" style={{ background: "#F5D6CC", color: "#0A0F0A", borderRadius: "20px", padding: "32px" }}><div style={{ fontFamily: "var(--font-outfit), sans-serif", fontWeight: "900", fontSize: "60px", lineHeight: "1", letterSpacing: "-0.03em", color: "#991B1B" }}>0</div><div style={{ marginTop: "12px", fontSize: "13px", fontWeight: "700", letterSpacing: "0.2em", textTransform: "uppercase", color: "#0A0F0A" }}>Women-led businesses supported</div></div>
+<div className="rv" style={{ background: "#991B1B", color: "#FFFFFF", borderRadius: "20px", padding: "32px" }}><div style={{ fontFamily: "var(--font-outfit), sans-serif", fontWeight: "900", fontSize: "60px", lineHeight: "1", letterSpacing: "-0.03em", color: "#FFFFFF" }}>{c.foundation.statGirls}</div><div style={{ marginTop: "12px", fontSize: "13px", fontWeight: "700", letterSpacing: "0.2em", textTransform: "uppercase", color: "#F5D6CC" }}>Girls and young women reached</div></div>
+<div className="rv" style={{ background: "#0A0F0A", color: "#FFFFFF", borderRadius: "20px", padding: "32px" }}><div style={{ fontFamily: "var(--font-outfit), sans-serif", fontWeight: "900", fontSize: "60px", lineHeight: "1", letterSpacing: "-0.03em", color: "#FFFFFF" }}>{c.foundation.statMentors}</div><div style={{ marginTop: "12px", fontSize: "13px", fontWeight: "700", letterSpacing: "0.2em", textTransform: "uppercase", color: "#F5D6CC" }}>Mentors in our network</div></div>
+<div className="rv" style={{ background: "#F5D6CC", color: "#0A0F0A", borderRadius: "20px", padding: "32px" }}><div style={{ fontFamily: "var(--font-outfit), sans-serif", fontWeight: "900", fontSize: "60px", lineHeight: "1", letterSpacing: "-0.03em", color: "#991B1B" }}>{c.foundation.statBusinesses}</div><div style={{ marginTop: "12px", fontSize: "13px", fontWeight: "700", letterSpacing: "0.2em", textTransform: "uppercase", color: "#0A0F0A" }}>Women-led businesses supported</div></div>
 </div>
 </section>
 
@@ -62,12 +63,12 @@ export default function FoundationPage() {
 <div className="grow" style={{ width: donation.width, height: "100%", borderRadius: "999px", background: "#991B1B" }} />
 </div>
 <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 40px", fontSize: "13px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase", color: "#F5D6CC" }}>
-<span>{donation.pctText} of goal</span><span>{donation.donorsText} donors</span><span>Updated [Date]</span>
+<span>{donation.pctText} of goal</span><span>{donation.donorsText} donors</span><span>Updated {c.foundation.updated}</span>
 </div>
 </div>
 <div style={{ position: "relative", zIndex: "1", flex: "1 1 320px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px" }}>
 <p style={{ margin: "0", fontFamily: "var(--font-oswald), sans-serif", fontWeight: "600", fontSize: "30px", lineHeight: "1.1", textTransform: "uppercase" }}>Your donation funds mentorship, workshops and opportunities for girls and women.</p>
-<a className="btn-red" href="[donation link]" style={{ alignSelf: "flex-start", background: "#991B1B", color: "#FFFFFF", fontSize: "14px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase", textDecoration: "none", padding: "20px 32px", borderRadius: "999px" }}>Donate now</a>
+<a className="btn-red" href={c.general.donationLink} style={{ alignSelf: "flex-start", background: "#991B1B", color: "#FFFFFF", fontSize: "14px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase", textDecoration: "none", padding: "20px 32px", borderRadius: "999px" }}>Donate now</a>
 </div>
 </div>
 </section>
@@ -116,7 +117,7 @@ export default function FoundationPage() {
 <section id="involved" style={{ maxWidth: "1320px", margin: "0 auto", padding: "0 32px 136px" }}>
 <div style={{ marginBottom: "48px" }}><span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.24em", textTransform: "uppercase", color: "#991B1B" }}>(04) Get involved</span><h2 className="rv" style={{ margin: "20px 0 0", fontFamily: "var(--font-oswald), sans-serif", fontWeight: "700", fontSize: "clamp(44px, 5.4vw, 76px)", lineHeight: "1", textTransform: "uppercase" }}>Help a girl step into her era.</h2></div>
 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "20px" }}>
-<a className="lift rv" href="[donation link]" style={{ textDecoration: "none", background: "#991B1B", color: "#FFFFFF", borderRadius: "24px", padding: "36px", minHeight: "340px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "16px", position: "relative", overflow: "hidden" }}>
+<a className="lift rv" href={c.general.donationLink} style={{ textDecoration: "none", background: "#991B1B", color: "#FFFFFF", borderRadius: "24px", padding: "36px", minHeight: "340px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "16px", position: "relative", overflow: "hidden" }}>
 <div aria-hidden="true" style={{ position: "absolute", right: "-100px", bottom: "-100px", width: "180px", height: "180px", borderRadius: "50%", border: "2px solid #F5D6CC", opacity: "0.6" }} />
 <span style={{ fontFamily: "var(--font-outfit), sans-serif", fontWeight: "900", fontSize: "64px", lineHeight: "1", color: "#F5D6CC" }}>01</span>
 <span style={{ fontFamily: "var(--font-oswald), sans-serif", fontWeight: "600", fontSize: "clamp(26px, 2.6vw, 34px)", textTransform: "uppercase", lineHeight: "1.05" }}>Donate</span>
@@ -146,7 +147,7 @@ export default function FoundationPage() {
 <div style={{ position: "relative", maxWidth: "1320px", margin: "0 auto", padding: "128px 32px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "40px 80px" }}>
 <div style={{ flex: "1 1 620px", minWidth: "0" }}><h2 className="rv" style={{ margin: "0", fontFamily: "var(--font-oswald), sans-serif", fontWeight: "700", fontSize: "clamp(44px, 5.4vw, 76px)", lineHeight: "1", textTransform: "uppercase" }}>Her future starts <span style={{ color: "#F5D6CC" }}>with us.</span></h2><p style={{ margin: "20px 0 0", fontSize: "19px", lineHeight: "1.7", color: "#C9C2BD", maxWidth: "560px" }}>Every donation, every hour of mentoring and every partnership helps a girl or woman take her next step.</p></div>
 <div style={{ flex: "0 1 360px", minWidth: "0", display: "flex", flexDirection: "column", gap: "12px" }}>
-<a className="btn-red" href="[donation link]" style={{ background: "#991B1B", color: "#FFFFFF", fontSize: "14px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase", textDecoration: "none", padding: "20px 30px", borderRadius: "999px", textAlign: "center" }}>Donate</a>
+<a className="btn-red" href={c.general.donationLink} style={{ background: "#991B1B", color: "#FFFFFF", fontSize: "14px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase", textDecoration: "none", padding: "20px 30px", borderRadius: "999px", textAlign: "center" }}>Donate</a>
 <Link className="btn-light" href="/partner" style={{ background: "transparent", color: "#FFFFFF", border: "2px solid #FFFFFF", fontSize: "14px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase", textDecoration: "none", padding: "18px 28px", borderRadius: "999px", textAlign: "center" }}>Partner with the Foundation</Link>
 </div>
 </div>

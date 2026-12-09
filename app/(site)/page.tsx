@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { getContent, bg, hideIf } from '@/lib/content';
 
 export const metadata: Metadata = {
   
@@ -8,7 +9,8 @@ export const metadata: Metadata = {
   openGraph: { url: "/", description: "Her Era by Aura is a community for women building businesses, careers and lives on their own terms. We empower African women, redefine norms, and ignite change." },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const c = await getContent();
   return (
     <>
 
@@ -51,9 +53,9 @@ export default function HomePage() {
 </div>
 <div style={{ position: "relative", maxWidth: "1320px", margin: "0 auto", padding: "0 32px 64px" }}>
 <div className="up d4" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", borderTop: "2px solid #0A0F0A" }}>
-<div style={{ padding: "24px 24px 0 0", display: "flex", alignItems: "baseline", gap: "14px" }}><span style={{ fontFamily: "var(--font-outfit), sans-serif", fontWeight: "900", fontSize: "48px", letterSpacing: "-0.03em", color: "#991B1B" }}>[000]+</span><span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase" }}>Women in the community</span></div>
-<div style={{ padding: "24px 24px 0 0", display: "flex", alignItems: "baseline", gap: "14px" }}><span style={{ fontFamily: "var(--font-outfit), sans-serif", fontWeight: "900", fontSize: "48px", letterSpacing: "-0.03em", color: "#991B1B" }}>[00]</span><span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase" }}>Events hosted</span></div>
-<div style={{ padding: "24px 24px 0 0", display: "flex", alignItems: "baseline", gap: "14px" }}><span style={{ fontFamily: "var(--font-outfit), sans-serif", fontWeight: "900", fontSize: "48px", letterSpacing: "-0.03em", color: "#991B1B" }}>[000]+</span><span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase" }}>Women-owned brands showcased</span></div>
+<div style={{ padding: "24px 24px 0 0", display: "flex", alignItems: "baseline", gap: "14px" }}><span style={{ fontFamily: "var(--font-outfit), sans-serif", fontWeight: "900", fontSize: "48px", letterSpacing: "-0.03em", color: "#991B1B" }}>{c.home.statWomen}</span><span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase" }}>Women in the community</span></div>
+<div style={{ padding: "24px 24px 0 0", display: "flex", alignItems: "baseline", gap: "14px" }}><span style={{ fontFamily: "var(--font-outfit), sans-serif", fontWeight: "900", fontSize: "48px", letterSpacing: "-0.03em", color: "#991B1B" }}>{c.home.statEvents}</span><span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase" }}>Events hosted</span></div>
+<div style={{ padding: "24px 24px 0 0", display: "flex", alignItems: "baseline", gap: "14px" }}><span style={{ fontFamily: "var(--font-outfit), sans-serif", fontWeight: "900", fontSize: "48px", letterSpacing: "-0.03em", color: "#991B1B" }}>{c.home.statBrands}</span><span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase" }}>Women-owned brands showcased</span></div>
 </div>
 </div>
 </section>
@@ -126,7 +128,7 @@ export default function HomePage() {
 <div style={{ position: "relative", fontFamily: "var(--font-outfit), sans-serif", fontWeight: "700", fontSize: "12px", marginTop: "10px" }}>by <span style={{ fontSize: "20px", fontWeight: "800" }}>aura</span></div>
 <div style={{ position: "relative", marginTop: "20px", fontFamily: "var(--font-oswald), sans-serif", fontWeight: "700", fontSize: "26px", lineHeight: "1.05", textTransform: "uppercase" }}>A day by women,<br />for women.</div>
 <div style={{ position: "relative", marginTop: "auto", borderTop: "1.5px solid #0A0F0A", paddingTop: "14px", display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "12px" }}>
-<div><div style={{ fontFamily: "var(--font-oswald), sans-serif", fontWeight: "600", fontSize: "18px", textTransform: "uppercase" }}>Coming soon</div><div style={{ fontSize: "11px", color: "#4A4F4A", marginTop: "2px" }}>Lagos</div></div>
+<div><div style={{ fontFamily: "var(--font-oswald), sans-serif", fontWeight: "600", fontSize: "18px", textTransform: "uppercase" }}>{c.event.date}</div><div style={{ fontSize: "11px", color: "#4A4F4A", marginTop: "2px" }}>Lagos</div></div>
 <span style={{ background: "#991B1B", color: "#FFFFFF", fontSize: "9px", fontWeight: "700", letterSpacing: "0.2em", textTransform: "uppercase", padding: "8px 10px" }}>Tickets · aura.ng</span>
 </div>
 </div>
@@ -134,7 +136,7 @@ export default function HomePage() {
 <div style={{ flex: "1 1 520px", minWidth: "0", display: "flex", flexDirection: "column", gap: "28px" }}>
 <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.24em", textTransform: "uppercase", color: "#F5D6CC" }}>(03) Next up · The pop-up</span>
 <h2 className="rv" style={{ margin: "0", fontFamily: "var(--font-oswald), sans-serif", fontWeight: "700", fontSize: "clamp(44px, 5.4vw, 76px)", lineHeight: "1", textTransform: "uppercase" }}>Come for the market. <span style={{ color: "#F5D6CC" }}>Leave with a new era.</span></h2>
-<p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#C9C2BD", maxWidth: "520px" }}>Shop the pop-up, cheer on women-led SMEs at the business pitch, dance to women DJs and hear honest talk from women who've built it. A daytime, women-only pop-up in Lagos. Date and venue coming soon. No plus-ones. Just your girls.</p>
+<p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#C9C2BD", maxWidth: "520px" }}>Shop the pop-up, cheer on women-led SMEs at the business pitch, dance to women DJs and hear honest talk from women who've built it. A daytime, women-only pop-up in Lagos. {c.event.summary} No plus-ones. Just your girls.</p>
 <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "0", borderTop: "1px solid #2A2F2A" }}>
 <div style={{ padding: "18px 16px 18px 0", borderBottom: "1px solid #2A2F2A", display: "flex", gap: "14px", alignItems: "baseline" }}><span style={{ fontFamily: "var(--font-outfit), sans-serif", fontWeight: "900", color: "#991B1B", fontSize: "18px" }}>01</span><span style={{ fontFamily: "var(--font-oswald), sans-serif", fontWeight: "500", fontSize: "22px", textTransform: "uppercase" }}>Women-owned pop-up market</span></div>
 <div style={{ padding: "18px 16px 18px 0", borderBottom: "1px solid #2A2F2A", display: "flex", gap: "14px", alignItems: "baseline" }}><span style={{ fontFamily: "var(--font-outfit), sans-serif", fontWeight: "900", color: "#991B1B", fontSize: "18px" }}>02</span><span style={{ fontFamily: "var(--font-oswald), sans-serif", fontWeight: "500", fontSize: "22px", textTransform: "uppercase" }}>Live sets</span></div>
@@ -198,23 +200,23 @@ export default function HomePage() {
 <a className="btn-ink" href="https://aura.ng" style={{ background: "#0A0F0A", color: "#FFFFFF", fontSize: "13px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase", textDecoration: "none", padding: "16px 24px", borderRadius: "999px" }}>Read more on aura.ng</a>
 </div>
 <div style={{ display: "flex", flexWrap: "wrap", gap: "32px" }}>
-<a className="story rv" href="https://aura.ng" style={{ flex: "1 1 560px", minWidth: "0", textDecoration: "none", color: "#0A0F0A", display: "flex", flexDirection: "column", gap: "20px" }}>
-<div style={{ position: "relative", height: "460px", background: "#991B1B", overflow: "hidden", display: "flex", alignItems: "flex-end", padding: "24px", boxSizing: "border-box" }}>
-<div aria-hidden="true" style={{ position: "absolute", right: "-80px", top: "-80px", width: "380px", height: "380px", borderRadius: "50%", background: "#7A1515" }} />
-<div aria-hidden="true" style={{ position: "absolute", right: "-150px", top: "-150px", width: "520px", height: "520px", borderRadius: "50%", border: "1.5px solid rgba(245,214,204,0.5)" }} />
-<span style={{ position: "relative", fontSize: "12px", fontWeight: "700", letterSpacing: "0.2em", textTransform: "uppercase", color: "#F5D6CC" }}>[Feature photo]</span>
+<a className="story rv" href={c.home.stories[0].link} style={{ flex: "1 1 560px", minWidth: "0", textDecoration: "none", color: "#0A0F0A", display: "flex", flexDirection: "column", gap: "20px" }}>
+<div style={{ position: "relative", height: "460px", background: "#991B1B", overflow: "hidden", display: "flex", alignItems: "flex-end", padding: "24px", boxSizing: "border-box", backgroundImage: bg(c.home.stories[0].image), backgroundSize: "cover", backgroundPosition: "center" }}>
+<div aria-hidden="true" style={{ position: "absolute", right: "-80px", top: "-80px", width: "380px", height: "380px", borderRadius: "50%", background: "#7A1515", display: hideIf(c.home.stories[0].image) }} />
+<div aria-hidden="true" style={{ position: "absolute", right: "-150px", top: "-150px", width: "520px", height: "520px", borderRadius: "50%", border: "1.5px solid rgba(245,214,204,0.5)", display: hideIf(c.home.stories[0].image) }} />
+<span style={{ position: "relative", fontSize: "12px", fontWeight: "700", letterSpacing: "0.2em", textTransform: "uppercase", color: "#F5D6CC" }}>{c.home.stories[0].image ? null : '[Feature photo]'}</span>
 </div>
-<span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.22em", textTransform: "uppercase", color: "#991B1B" }}>Founder story</span>
-<span className="story-title" style={{ fontFamily: "var(--font-oswald), sans-serif", fontWeight: "600", fontSize: "38px", textTransform: "uppercase", lineHeight: "1.05" }}>[Feature story title]</span>
+<span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.22em", textTransform: "uppercase", color: "#991B1B" }}>{c.home.stories[0].category}</span>
+<span className="story-title" style={{ fontFamily: "var(--font-oswald), sans-serif", fontWeight: "600", fontSize: "38px", textTransform: "uppercase", lineHeight: "1.05" }}>{c.home.stories[0].title}</span>
 </a>
 <div style={{ flex: "1 1 380px", minWidth: "0", display: "flex", flexDirection: "column", gap: "32px" }}>
-<a className="story rv" href="https://aura.ng" style={{ textDecoration: "none", color: "#0A0F0A", display: "flex", gap: "20px", alignItems: "flex-start", borderTop: "2px solid #0A0F0A", paddingTop: "24px" }}>
-<div style={{ flex: "0 0 160px", height: "160px", background: "#0A0F0A", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", color: "#F5D6CC", fontSize: "11px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase" }}>[Photo]</div>
-<div style={{ display: "flex", flexDirection: "column", gap: "10px" }}><span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.22em", textTransform: "uppercase", color: "#991B1B" }}>Money</span><span className="story-title" style={{ fontFamily: "var(--font-oswald), sans-serif", fontWeight: "600", fontSize: "26px", textTransform: "uppercase", lineHeight: "1.1" }}>[Story title]</span></div>
+<a className="story rv" href={c.home.stories[1].link} style={{ textDecoration: "none", color: "#0A0F0A", display: "flex", gap: "20px", alignItems: "flex-start", borderTop: "2px solid #0A0F0A", paddingTop: "24px" }}>
+<div style={{ flex: "0 0 160px", height: "160px", background: "#0A0F0A", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", color: "#F5D6CC", fontSize: "11px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase", backgroundImage: bg(c.home.stories[1].image), backgroundSize: "cover", backgroundPosition: "center" }}>{c.home.stories[1].image ? null : '[Photo]'}</div>
+<div style={{ display: "flex", flexDirection: "column", gap: "10px" }}><span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.22em", textTransform: "uppercase", color: "#991B1B" }}>{c.home.stories[1].category}</span><span className="story-title" style={{ fontFamily: "var(--font-oswald), sans-serif", fontWeight: "600", fontSize: "26px", textTransform: "uppercase", lineHeight: "1.1" }}>{c.home.stories[1].title}</span></div>
 </a>
-<a className="story rv" href="https://aura.ng" style={{ textDecoration: "none", color: "#0A0F0A", display: "flex", gap: "20px", alignItems: "flex-start", borderTop: "2px solid #0A0F0A", paddingTop: "24px" }}>
-<div style={{ flex: "0 0 160px", height: "160px", background: "#F5D6CC", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", color: "#991B1B", fontSize: "11px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase" }}>[Photo]</div>
-<div style={{ display: "flex", flexDirection: "column", gap: "10px" }}><span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.22em", textTransform: "uppercase", color: "#991B1B" }}>Event recap</span><span className="story-title" style={{ fontFamily: "var(--font-oswald), sans-serif", fontWeight: "600", fontSize: "26px", textTransform: "uppercase", lineHeight: "1.1" }}>[Story title]</span></div>
+<a className="story rv" href={c.home.stories[2].link} style={{ textDecoration: "none", color: "#0A0F0A", display: "flex", gap: "20px", alignItems: "flex-start", borderTop: "2px solid #0A0F0A", paddingTop: "24px" }}>
+<div style={{ flex: "0 0 160px", height: "160px", background: "#F5D6CC", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", color: "#991B1B", fontSize: "11px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase", backgroundImage: bg(c.home.stories[2].image), backgroundSize: "cover", backgroundPosition: "center" }}>{c.home.stories[2].image ? null : '[Photo]'}</div>
+<div style={{ display: "flex", flexDirection: "column", gap: "10px" }}><span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.22em", textTransform: "uppercase", color: "#991B1B" }}>{c.home.stories[2].category}</span><span className="story-title" style={{ fontFamily: "var(--font-oswald), sans-serif", fontWeight: "600", fontSize: "26px", textTransform: "uppercase", lineHeight: "1.1" }}>{c.home.stories[2].title}</span></div>
 </a>
 </div>
 </div>
@@ -252,11 +254,11 @@ export default function HomePage() {
 <div style={{ marginTop: "72px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "20px 40px" }}>
 <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.24em", textTransform: "uppercase", color: "#4A4F4A" }}>Brands we've worked with</span>
 <div style={{ flex: "1 1 600px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: "12px" }}>
-<div style={{ height: "64px", border: "1.5px dashed #C9B8AF", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", color: "#6A5F5A" }}>[Logo]</div>
-<div style={{ height: "64px", border: "1.5px dashed #C9B8AF", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", color: "#6A5F5A" }}>[Logo]</div>
-<div style={{ height: "64px", border: "1.5px dashed #C9B8AF", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", color: "#6A5F5A" }}>[Logo]</div>
-<div style={{ height: "64px", border: "1.5px dashed #C9B8AF", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", color: "#6A5F5A" }}>[Logo]</div>
-<div style={{ height: "64px", border: "1.5px dashed #C9B8AF", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", color: "#6A5F5A" }}>[Logo]</div>
+<div style={{ height: "64px", border: "1.5px dashed #C9B8AF", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", color: "#6A5F5A", backgroundImage: bg(c.partners.logos[0]), backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "center", backgroundOrigin: "content-box", padding: "10px 22px", boxSizing: "border-box" }}>{c.partners.logos[0] ? null : '[Logo]'}</div>
+<div style={{ height: "64px", border: "1.5px dashed #C9B8AF", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", color: "#6A5F5A", backgroundImage: bg(c.partners.logos[1]), backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "center", backgroundOrigin: "content-box", padding: "10px 22px", boxSizing: "border-box" }}>{c.partners.logos[1] ? null : '[Logo]'}</div>
+<div style={{ height: "64px", border: "1.5px dashed #C9B8AF", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", color: "#6A5F5A", backgroundImage: bg(c.partners.logos[2]), backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "center", backgroundOrigin: "content-box", padding: "10px 22px", boxSizing: "border-box" }}>{c.partners.logos[2] ? null : '[Logo]'}</div>
+<div style={{ height: "64px", border: "1.5px dashed #C9B8AF", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", color: "#6A5F5A", backgroundImage: bg(c.partners.logos[3]), backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "center", backgroundOrigin: "content-box", padding: "10px 22px", boxSizing: "border-box" }}>{c.partners.logos[3] ? null : '[Logo]'}</div>
+<div style={{ height: "64px", border: "1.5px dashed #C9B8AF", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", color: "#6A5F5A", backgroundImage: bg(c.partners.logos[4]), backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "center", backgroundOrigin: "content-box", padding: "10px 22px", boxSizing: "border-box" }}>{c.partners.logos[4] ? null : '[Logo]'}</div>
 </div>
 </div>
 </section>

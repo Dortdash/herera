@@ -1,8 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-import SiteBehavior from '@/components/SiteBehavior';
 import { SITE, SITE_URL } from '@/lib/site';
 import './globals.css';
 
@@ -95,12 +92,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${outfit.variable} ${oswald.variable} ${josefin.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <div style={{ width: '100%', minHeight: '100vh', background: '#FBF5F0', color: '#0A0F0A', overflowX: 'clip' }}>
-          <Header />
-          <main>{children}</main>
-          <Footer />
-        </div>
-        <SiteBehavior />
+        {children}
       </body>
     </html>
   );

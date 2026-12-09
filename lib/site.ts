@@ -42,25 +42,3 @@ export const NAV_LINKS = [
   { label: 'Foundation', href: '/foundation' },
   { label: 'Partner with us', href: '/partner' },
 ];
-
-// Update these figures to change the donation tracker on the Foundation page.
-export const DONATIONS = {
-  raised: 0, // amount raised so far, in naira
-  goal: 0, // fundraising goal, in naira (0 shows a placeholder)
-  donors: 0, // number of donors
-};
-
-const naira = (n: number) => '₦' + n.toLocaleString('en-NG');
-
-export function donationDisplay() {
-  const { raised, goal, donors } = DONATIONS;
-  const pct = goal > 0 ? Math.min(100, Math.round((raised / goal) * 100)) : 0;
-  return {
-    raisedText: naira(raised),
-    goalText: goal > 0 ? naira(goal) : '₦[Goal]',
-    pct,
-    pctText: `${pct}%`,
-    width: `${pct}%`,
-    donorsText: donors.toLocaleString('en-NG'),
-  };
-}

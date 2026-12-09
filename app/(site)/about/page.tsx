@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { getContent, bg } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: "About us",
@@ -8,7 +9,8 @@ export const metadata: Metadata = {
   openGraph: { url: "/about", title: "About us", description: "Her Era is a community brand built by women, for women: a space to connect, grow and lift each other up." },
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const c = await getContent();
   return (
     <>
 
@@ -24,9 +26,9 @@ export default function AboutPage() {
 <div className="up d3" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}><Link className="btn-red" href="/join" style={{ background: "#991B1B", color: "#FFFFFF", fontSize: "14px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase", textDecoration: "none", padding: "20px 30px", borderRadius: "999px" }}>Join the community</Link><Link className="btn-line" href="/partner" style={{ background: "transparent", color: "#0A0F0A", border: "2px solid #0A0F0A", fontSize: "14px", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase", textDecoration: "none", padding: "18px 28px", borderRadius: "999px" }}>Partner with us</Link></div>
 </div>
 <div className="up d2" style={{ flex: "1 1 420px", minWidth: "0", position: "relative", height: "480px" }}>
-<div style={{ position: "absolute", left: "0", top: "0" }}><div style={{ width: "300px", height: "300px", borderRadius: "50%", background: "#991B1B", color: "#F5D6CC", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", letterSpacing: "0.2em", textTransform: "uppercase" }}>[Photo]</div></div>
-<div style={{ position: "absolute", right: "0", top: "120px" }}><div style={{ width: "240px", height: "240px", borderRadius: "50%", background: "#0A0F0A", color: "#F5D6CC", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", letterSpacing: "0.2em", textTransform: "uppercase", border: "8px solid #FBF5F0" }}>[Photo]</div></div>
-<div style={{ position: "absolute", left: "120px", bottom: "0" }}><div style={{ width: "180px", height: "180px", borderRadius: "50%", background: "#F5D6CC", color: "#991B1B", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", letterSpacing: "0.2em", textTransform: "uppercase", border: "8px solid #FBF5F0" }}>[Photo]</div></div>
+<div style={{ position: "absolute", left: "0", top: "0" }}><div style={{ width: "300px", height: "300px", borderRadius: "50%", background: "#991B1B", color: "#F5D6CC", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", letterSpacing: "0.2em", textTransform: "uppercase", backgroundImage: bg(c.about.photos[0]), backgroundSize: "cover", backgroundPosition: "center" }}>{c.about.photos[0] ? null : '[Photo]'}</div></div>
+<div style={{ position: "absolute", right: "0", top: "120px" }}><div style={{ width: "240px", height: "240px", borderRadius: "50%", background: "#0A0F0A", color: "#F5D6CC", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", letterSpacing: "0.2em", textTransform: "uppercase", border: "8px solid #FBF5F0", backgroundImage: bg(c.about.photos[1]), backgroundSize: "cover", backgroundPosition: "center" }}>{c.about.photos[1] ? null : '[Photo]'}</div></div>
+<div style={{ position: "absolute", left: "120px", bottom: "0" }}><div style={{ width: "180px", height: "180px", borderRadius: "50%", background: "#F5D6CC", color: "#991B1B", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", letterSpacing: "0.2em", textTransform: "uppercase", border: "8px solid #FBF5F0", backgroundImage: bg(c.about.photos[2]), backgroundSize: "cover", backgroundPosition: "center" }}>{c.about.photos[2] ? null : '[Photo]'}</div></div>
 <svg className="he-spin" aria-hidden="true" viewBox="0 0 200 200" style={{ position: "absolute", right: "40px", bottom: "-10px", width: "160px", height: "160px" }}>
 <defs><path id="he-ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" /></defs>
 <circle cx="100" cy="100" r="96" fill="#0A0F0A" />

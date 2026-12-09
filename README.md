@@ -4,7 +4,7 @@ Website for **Her Era by Aura**: a community, a women-only pop-up with an SME bu
 
 > We empower African women, redefine norms, and ignite change.
 
-Built with [Next.js](https://nextjs.org) (App Router, TypeScript). Every page is static.
+Built with [Next.js](https://nextjs.org) (App Router, TypeScript). Public pages read their editable content from storage on each request; there's an admin at `/admin`.
 
 ## Pages
 
@@ -30,14 +30,26 @@ npm run build   # production build
 
 The repo is ready for [Vercel](https://vercel.com): import it, keep the default Next.js settings, and deploy. Set `NEXT_PUBLIC_SITE_URL` (for example `https://herera.ng`) once a custom domain is connected, so share links and the sitemap use it.
 
-## Update content
+## Admin
 
-- **Donation tracker:** edit `DONATIONS` in `lib/site.ts` (amount raised, goal, donors).
+Go to **/admin** to manage the site. Everything is stored in a private Vercel Blob store (`herera-data`).
+
+- **First run:** open `/admin/setup`, enter the `SUPERADMIN_EMAIL` address and the `SETUP_CODE` (find both in Vercel → Project → Settings → Environment Variables), and choose a password. Setup works only once.
+- **Super admin:** everything below, plus adding and removing admins, changing roles, resetting passwords, downloading entries as a spreadsheet (CSV) and deleting entries.
+- **Admin:** edits website content and images, reads entries, and updates their status and notes.
+- **Website content:** images, event date, time and venue, order of the day, pitch details, FAQs, home stories and numbers, Foundation numbers and donation tracker, stall fee and deadlines, top bar text and links. Changes go live as soon as you save.
+- **Submissions:** pop-up and pitch applications, community sign-ups, partner enquiries and newsletter emails from the website forms.
+
+Environment variables are listed in `.env.example`.
+
+## Update content (in code)
+
+- **Defaults for admin-editable content:** `DEFAULT_CONTENT` in `lib/content.ts`.
 - **Partner email, keywords, tagline:** `SITE` in `lib/site.ts`.
 - **Menu links:** `NAV_LINKS` in `lib/site.ts`; the menu itself is `components/Header.tsx`.
 - **Page content:** `app/<page>/page.tsx`. The footer is `components/Footer.tsx`.
 - **Placeholders:** anything in square brackets, such as `[Prize]`, `[Deadline]`, `[donation link]`, `[instagram link]`, `[000]+` and `[Photo]`, still needs real content. The pop-up's date and venue read "coming soon" and the timings "TBA".
-- **Forms:** the join, application and partner forms show a thank-you message but don't send data yet. Connect them to a form service (Google Forms, Typeform, Formspree, Mailchimp) or an API route to collect entries.
+- **Forms:** entries are saved through `app/api/submit/route.ts` and appear in the admin.
 
 ## SEO and sharing
 

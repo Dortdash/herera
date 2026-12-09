@@ -16,7 +16,7 @@ function Arrow({ size = 14 }: { size?: number }) {
   );
 }
 
-export default function Header() {
+export default function Header({ announcement }: { announcement: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -44,7 +44,7 @@ export default function Header() {
         <div style={{ maxWidth: 1320, margin: '0 auto', padding: '11px 32px', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: '6px 14px', fontSize: 11.5, fontWeight: 700, letterSpacing: '0.24em', textTransform: 'uppercase' }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
             <span className="pulse" aria-hidden="true" style={{ flex: '0 0 8px', width: 8, height: 8, borderRadius: '50%', background: '#991B1B' }} />
-            The next pop-up · Coming soon
+            {announcement}
           </span>
           <span className="bar-more" style={{ color: '#FFFFFF' }}>Find out more →</span>
         </div>
